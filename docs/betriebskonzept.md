@@ -123,6 +123,8 @@ Das Betriebs- und Organisationshandbuch gilt für alle beteiligten Instanzen:
 
 ## 2.1 Allgemein
 
+> **Diagramm:** `docs/diagrams/01_systemuebersicht.drawio` (in draw.io öffnen)
+
 Augur-Hakesch ist eine webbasierte Fachapplikation für die Hochwasserabschätzung kleiner Einzugsgebiete in der Schweiz. Benutzer können über einen Webbrowser ein Einzugsgebiet definieren (durch Setzen eines Auslaufpunkts auf der Karte), worauf das System automatisch folgende GIS-Analysen durchführt:
 
 - Extraktion des Einzugsgebiets und der Fliessgewässer aus einem digitalen Höhenmodell (DHM)
@@ -135,6 +137,8 @@ Alle Berechnungen werden serverseitig ausgeführt. Die Ergebnisse werden in inte
 Das System wird als containerbasierte SaaS-Lösung (Docker) betrieben. Datenhaltung erfolgt in einer externen PostgreSQL-Datenbank. Die Authentifizierung erfolgt über Keycloak (SSO).
 
 ## 2.2 Systemarchitektur
+
+> **Diagramm:** `docs/diagrams/02_systemarchitektur.drawio` (in draw.io öffnen)
 
 Die Applikation besteht aus mehreren Docker-Containern, die über Docker Compose orchestriert werden:
 
@@ -220,6 +224,8 @@ Benutzerverwaltung (Anlegen, Mutieren, Sperren) erfolgt über die Keycloak Admin
 ---
 
 # 3 Support, Anfragen und Prozesse
+
+> **Diagramm:** `docs/diagrams/03_support_prozess.drawio` (in draw.io öffnen)
 
 Der Support ist in drei Ebenen gegliedert. Anfragen, Störungen und Änderungswünsche werden über den KAIO-Servicedesk erfasst und gemäss Standard-ITSM-Prozessen der BVD bearbeitet.
 

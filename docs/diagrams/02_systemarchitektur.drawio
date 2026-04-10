@@ -1,0 +1,215 @@
+<mxfile host="app.diagrams.net" modified="2026-04-10" agent="Claude" version="21.0.0">
+  <diagram id="architektur" name="Systemarchitektur">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Augur-Hakesch – Systemarchitektur (Datenfluss &amp; Ports)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="1200" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 1: User + Frontend ==================== -->
+
+        <!-- Browser -->
+        <mxCell id="browser" value="&lt;b&gt;Webbrowser&lt;/b&gt;&#xa;(Benutzer)&#xa;&#xa;Chrome / Firefox / Edge" style="shape=mxgraph.cisco.computers_and_peripherals.pc;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="120" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend Container -->
+        <mxCell id="fe_container" value="Docker Container: view" style="swimlane;startSize=25;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="90" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_app" value="&lt;b&gt;SvelteKit 2 / Svelte 5&lt;/b&gt;&#xa;Node.js 23&#xa;&#xa;• Kartenansicht (Leaflet/OpenLayers)&#xa;• Berechnungsformulare&#xa;• Diagramme (Plotly/ApexCharts)&#xa;• Auth.js (Keycloak-Adapter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;" vertex="1" parent="fe_container">
+          <mxGeometry x="10" y="35" width="280" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Keycloak -->
+        <mxCell id="keycloak" value="&lt;b&gt;Keycloak IdP&lt;/b&gt;&#xa;Realm: augur&#xa;https://id.augur.world&#xa;&#xa;• SSO / OIDC&#xa;• JWT-Token&#xa;• Benutzerverwaltung" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="340" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 1: API Container ==================== -->
+
+        <!-- API Container -->
+        <mxCell id="api_container" value="Docker Container: api" style="swimlane;startSize=25;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="90" width="340" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="api_app" value="&lt;b&gt;FastAPI&lt;/b&gt; (Python 3.13)&#xa;uvicorn – Port 8000&#xa;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="api_container">
+          <mxGeometry x="10" y="35" width="320" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- API Routers -->
+        <mxCell id="routers" value="API-Routers" style="swimlane;startSize=20;fillColor=#f9f9f9;strokeColor=#82b366;fontSize=10;" vertex="1" parent="api_container">
+          <mxGeometry x="10" y="85" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="/discharge&#xa;(Berechnungen)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="routers">
+          <mxGeometry x="10" y="25" width="90" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="/project&#xa;(Projekte)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="routers">
+          <mxGeometry x="115" y="25" width="90" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="/monitoring&#xa;(System)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="routers">
+          <mxGeometry x="220" y="25" width="90" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="/file, /netcdf&#xa;(GIS-Export)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="routers">
+          <mxGeometry x="10" y="80" width="90" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="/support&#xa;(Tickets)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="routers">
+          <mxGeometry x="115" y="80" width="90" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="/news&#xa;/version" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="routers">
+          <mxGeometry x="220" y="80" width="90" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Calc Modules -->
+        <mxCell id="calc" value="Berechnungsmodule (Python)" style="swimlane;startSize=20;fillColor=#f9f9f9;strokeColor=#82b366;fontSize=10;" vertex="1" parent="api_container">
+          <mxGeometry x="10" y="240" width="320" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="NAM&#xa;(Niederschlag-&#xa;Abfluss)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="calc">
+          <mxGeometry x="8" y="30" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="ClarkWSL&#xa;(Einheits-&#xa;hydrograph)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="calc">
+          <mxGeometry x="88" y="30" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Koella&#xa;(HAKESCH&#xa;klassisch)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="calc">
+          <mxGeometry x="168" y="30" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Mod.&#xa;Fliesszeit&#xa;(NAM.BE)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="calc">
+          <mxGeometry x="248" y="30" width="60" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== WORKER CONTAINERS ==================== -->
+
+        <!-- Worker Heavy -->
+        <mxCell id="wh_container" value="Docker Container: worker-heavy" style="swimlane;startSize=25;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="510" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="wh_app" value="&lt;b&gt;Celery Worker (heavy queue)&lt;/b&gt;&#xa;Pool: solo | Concurrency: 1&#xa;RAM-Limit: 16 GB&#xa;&#xa;Tasks: DHM-Extraktion, GIS-Analyse,&#xa;Einzugsgebiet, IDF-Parameter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="wh_container">
+          <mxGeometry x="10" y="35" width="320" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Worker Light -->
+        <mxCell id="wl_container" value="Docker Container: worker-light" style="swimlane;startSize=25;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="700" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="wl_app" value="&lt;b&gt;Celery Worker (light queue)&lt;/b&gt;&#xa;Pool: solo | Concurrency: 1&#xa;RAM-Limit: 8 GB&#xa;&#xa;Tasks: Berechnungen (NAM, Koella,&#xa;ClarkWSL, Mod. Fliesszeit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="wl_container">
+          <mxGeometry x="10" y="35" width="320" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== REDIS ==================== -->
+        <mxCell id="redis_container" value="Docker Container: redis" style="swimlane;startSize=25;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="510" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="redis_app" value="&lt;b&gt;Redis 8.2.1&lt;/b&gt;&#xa;Port: 6379&#xa;&#xa;• Message Broker&#xa;• Result Backend&#xa;• Task Queue" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="redis_container">
+          <mxGeometry x="40" y="30" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== POSTGRESQL ==================== -->
+        <mxCell id="pg_container" value="Externe Datenbank (PostgreSQL)" style="swimlane;startSize=25;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="90" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_app" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&#xa;Port: 5432&#xa;(via DATABASE_URL)&#xa;&#xa;Tabellen:&#xa;• User, Project&#xa;• NAM, Koella, ClarkWSL&#xa;• Mod_Fliesszeit&#xa;• SupportTicket, News" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="pg_container">
+          <mxGeometry x="30" y="30" width="160" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== MONITOR ==================== -->
+        <mxCell id="monitor_container" value="Docker Container: monitor (optional)" style="swimlane;startSize=25;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="320" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor_app" value="&lt;b&gt;Monitor-Service&lt;/b&gt;&#xa;Python&#xa;&#xa;• Check-Intervall: 5 min&#xa;• CPU / RAM / Disk&#xa;• Schwellwert: 90%&#xa;• E-Mail-Alert (SMTP)&#xa;• Cooldown: 12h" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;" vertex="1" parent="monitor_container">
+          <mxGeometry x="10" y="30" width="200" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== GIS DATA ==================== -->
+        <mxCell id="gis_data" value="&lt;b&gt;Statische GIS-Daten&lt;/b&gt;&#xa;(Volumen-Mount)&#xa;&#xa;• DHM Schweiz&#xa;• MeteoSchweiz IDF-Raster&#xa;  (aktuell, +1.5°C, +2°C, +3°C)&#xa;• Bodendaten / Landnutzung&#xa;&#xa;Pfad: /usr/src/app/data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="700" width="220" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES ==================== -->
+
+        <!-- Browser → Frontend (HTTPS) -->
+        <mxCell id="e_bf" value="HTTPS&#xa;Port 443/3000" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;fontColor=#6c8ebf;fontSize=9;fontStyle=1;" edge="1" source="browser" target="fe_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend → API (REST) -->
+        <mxCell id="e_fa" value="REST / JSON&#xa;Port 8000" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontSize=9;" edge="1" source="fe_container" target="api_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend → Keycloak (SSO Login) -->
+        <mxCell id="e_fk" value="OIDC / SSO&#xa;Login" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;fontSize=9;" edge="1" source="fe_container" target="keycloak" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend → PostgreSQL (Prisma JS) -->
+        <mxCell id="e_fpg" value="Prisma JS&#xa;Port 5432" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontSize=9;" edge="1" source="fe_container" target="pg_container" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="50" />
+              <mxPoint x="1210" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- API → PostgreSQL (Prisma Python) -->
+        <mxCell id="e_apg" value="Prisma Python&#xa;Port 5432" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontSize=9;" edge="1" source="api_container" target="pg_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- API → Keycloak (JWT Validation) -->
+        <mxCell id="e_ak" value="JWT Validation" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;fontSize=9;" edge="1" source="api_container" target="keycloak" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="390" />
+              <mxPoint x="380" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- API → Worker Heavy (Celery Tasks) -->
+        <mxCell id="e_awh" value="Celery Tasks&#xa;(heavy queue)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;fontSize=9;" edge="1" source="api_container" target="wh_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- API → Worker Light -->
+        <mxCell id="e_awl" value="Celery Tasks&#xa;(light queue)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;fontSize=9;" edge="1" source="api_container" target="wl_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Worker Heavy ↔ Redis -->
+        <mxCell id="e_whr" value="Port 6379" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d79b00;fontSize=9;endArrow=open;startArrow=open;startFill=0;endFill=0;" edge="1" source="wh_container" target="redis_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Worker Light ↔ Redis -->
+        <mxCell id="e_wlr" value="Port 6379" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d79b00;fontSize=9;endArrow=open;startArrow=open;startFill=0;endFill=0;" edge="1" source="wl_container" target="redis_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- API ↔ Redis -->
+        <mxCell id="e_ar" value="Broker URL&#xa;Port 6379" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d79b00;fontSize=9;endArrow=open;startArrow=open;startFill=0;endFill=0;" edge="1" source="api_container" target="redis_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Monitor → API -->
+        <mxCell id="e_ma" value="HTTP Health Check&#xa;/api/monitoring/summary&#xa;Port 8000" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9673a6;fontSize=9;" edge="1" source="monitor_container" target="api_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Worker Heavy → GIS Data -->
+        <mxCell id="e_wgis" value="Liest DHM +&#xa;Klimaraster" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;fontSize=9;" edge="1" source="wh_container" target="gis_data" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== NETWORK LABEL ==================== -->
+        <mxCell id="net_label" value="Docker Network: augur-public (bridge)" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="870" width="400" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
