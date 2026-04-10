@@ -1,12 +1,12 @@
 <mxfile host="app.diagrams.net" modified="2026-04-10" agent="Claude" version="21.0.0">
   <diagram id="support" name="Support-Prozess">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1100" dy="750" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- Title -->
-        <mxCell id="title" value="Augur-Hakesch – Support- und Eskalationsprozess" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="title" value="Augur-Hakesch – Supportprozess (Best Effort)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="100" y="20" width="960" height="40" as="geometry" />
         </mxCell>
 
@@ -14,167 +14,135 @@
 
         <!-- Lane: Benutzer -->
         <mxCell id="lane_user" value="Benutzer (BVD / Kanton Bern)" style="swimlane;startSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="80" width="1090" height="130" as="geometry" />
+          <mxGeometry x="40" y="80" width="1090" height="140" as="geometry" />
         </mxCell>
 
-        <!-- Lane: 1st Level -->
-        <mxCell id="lane_1st" value="1st-Level-Support – Servicedesk KAIO (Mo–Fr 07:00–17:00, +41 31 633 44 44)" style="swimlane;startSize=40;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="220" width="1090" height="160" as="geometry" />
+        <!-- Lane: Fachverantwortlicher + Programmierer -->
+        <mxCell id="lane_fav" value="Fachverantwortlicher (BVD) &amp; Programmierer (suter-burri.ch)" style="swimlane;startSize=40;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="1090" height="220" as="geometry" />
         </mxCell>
 
-        <!-- Lane: 2nd Level -->
-        <mxCell id="lane_2nd" value="2nd-Level-Support – Service Manager / Fachverantwortlicher" style="swimlane;startSize=40;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="390" width="1090" height="160" as="geometry" />
-        </mxCell>
-
-        <!-- Lane: 3rd Level -->
-        <mxCell id="lane_3rd" value="3rd-Level-Support – Lieferant (suter-burri.ch)" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="40" y="560" width="1090" height="140" as="geometry" />
+        <!-- Lane: 1st Level (nur Grundversorgung) -->
+        <mxCell id="lane_1st" value="1st-Level-Support Grundversorgung – Servicedesk KAIO (nur ICT-Grundversorgung: Notebook, Browser, Netzwerk)" style="swimlane;startSize=40;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="1090" height="120" as="geometry" />
         </mxCell>
 
         <!-- ==================== USER LANE ==================== -->
 
-        <!-- Start: Störung festgestellt -->
-        <mxCell id="start" value="Störung /&#xa;Anfrage&#xa;festgestellt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6c8ebf;fontColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" vertex="1" parent="lane_user">
-          <mxGeometry x="30" y="45" width="100" height="70" as="geometry" />
+        <!-- Start -->
+        <mxCell id="start" value="Störung /&#xa;Anfrage /&#xa;Änderungs-&#xa;wunsch" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6c8ebf;fontColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" vertex="1" parent="lane_user">
+          <mxGeometry x="30" y="40" width="100" height="80" as="geometry" />
         </mxCell>
 
-        <!-- Erfassung ITSM -->
-        <mxCell id="itsm" value="Erfassung im&#xa;ITSM&#xa;ServiceNow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="lane_user">
-          <mxGeometry x="200" y="50" width="130" height="60" as="geometry" />
+        <!-- Ticket erfassen -->
+        <mxCell id="ticket" value="Ticket erfassen&#xa;im Ticketing-System&#xa;der Applikation&#xa;(Menü «Support»)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="lane_user">
+          <mxGeometry x="200" y="45" width="160" height="70" as="geometry" />
         </mxCell>
 
-        <!-- Optional: direkt FaV -->
-        <mxCell id="direct_fav" value="Optional: direkt&#xa;FaV kontaktieren&#xa;(bei Applikations-&#xa;problemen)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;strokeDasharray=6;" vertex="1" parent="lane_user">
-          <mxGeometry x="400" y="45" width="140" height="75" as="geometry" />
+        <!-- Automatische Benachrichtigung -->
+        <mxCell id="notify" value="✉ Automatische E-Mail-&#xa;Benachrichtigung an:&#xa;• Fachverantwortlicher&#xa;• Programmierer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="lane_user">
+          <mxGeometry x="430" y="45" width="180" height="70" as="geometry" />
         </mxCell>
 
-        <!-- ==================== 1ST LEVEL LANE ==================== -->
-
-        <!-- Analyse 1st -->
-        <mxCell id="analyse1" value="Analyse &amp; Triage&#xa;durch Servicedesk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane_1st">
-          <mxGeometry x="200" y="60" width="140" height="60" as="geometry" />
+        <!-- Grundversorgung? -->
+        <mxCell id="dec_ict" value="ICT-Grund-&#xa;versorgung?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="lane_user">
+          <mxGeometry x="700" y="35" width="110" height="90" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 1st -->
-        <mxCell id="dec1" value="Gelöst?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane_1st">
-          <mxGeometry x="410" y="55" width="100" height="70" as="geometry" />
+        <!-- ==================== FAV + PROGRAMMIERER LANE ==================== -->
+
+        <!-- Triage -->
+        <mxCell id="triage" value="Gemeinsame Triage&#xa;Fachverantwortlicher + Programmierer&#xa;&#xa;• Ticket prüfen&#xa;• Priorität festlegen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="lane_fav">
+          <mxGeometry x="200" y="50" width="200" height="80" as="geometry" />
         </mxCell>
 
-        <!-- Grundversorgung ja -->
-        <mxCell id="solved1" value="Incident&#xa;geschlossen&#xa;✓" style="ellipse;whiteSpace=wrap;html=1;fillColor=#82b366;fontColor=#ffffff;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_1st">
-          <mxGeometry x="580" y="60" width="100" height="60" as="geometry" />
+        <!-- Entscheidung -->
+        <mxCell id="dec_type" value="Art des&#xa;Tickets?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_fav">
+          <mxGeometry x="470" y="50" width="110" height="90" as="geometry" />
         </mxCell>
 
-        <!-- ==================== 2ND LEVEL LANE ==================== -->
-
-        <!-- Analyse 2nd -->
-        <mxCell id="analyse2" value="Analyse durch SM /&#xa;Fachverantwortlicher&#xa;&#xa;• Applikation prüfen&#xa;• Logs auswerten&#xa;• Monitoring prüfen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;" vertex="1" parent="lane_2nd">
-          <mxGeometry x="200" y="50" width="180" height="90" as="geometry" />
+        <!-- Bug / Störung -->
+        <mxCell id="bugfix" value="Bug / Störung&#xa;→ Programmierer&#xa;behebt nach&#xa;Möglichkeit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_fav">
+          <mxGeometry x="650" y="30" width="140" height="70" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 2nd -->
-        <mxCell id="dec2" value="Gelöst?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_2nd">
-          <mxGeometry x="450" y="55" width="100" height="70" as="geometry" />
+        <!-- RFC -->
+        <mxCell id="rfc" value="Änderungswunsch&#xa;→ Gemeinsame&#xa;Entscheidung über&#xa;Umsetzung / Ablehnung" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane_fav">
+          <mxGeometry x="650" y="120" width="160" height="75" as="geometry" />
         </mxCell>
 
-        <!-- 2nd solved -->
-        <mxCell id="solved2" value="Incident&#xa;geschlossen&#xa;✓" style="ellipse;whiteSpace=wrap;html=1;fillColor=#82b366;fontColor=#ffffff;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_2nd">
-          <mxGeometry x="620" y="60" width="100" height="60" as="geometry" />
+        <!-- Closed -->
+        <mxCell id="closed" value="Ticket&#xa;geschlossen&#xa;✓" style="ellipse;whiteSpace=wrap;html=1;fillColor=#82b366;fontColor=#ffffff;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_fav">
+          <mxGeometry x="900" y="75" width="100" height="65" as="geometry" />
         </mxCell>
 
-        <!-- RFC? -->
-        <mxCell id="rfc_box" value="Änderungs-&#xa;wunsch (RFC)?&#xa;→ Change-Prozess&#xa;BVD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;strokeDasharray=6;" vertex="1" parent="lane_2nd">
-          <mxGeometry x="780" y="55" width="130" height="70" as="geometry" />
+        <!-- ==================== KAIO LANE ==================== -->
+
+        <!-- KAIO -->
+        <mxCell id="kaio" value="Servicedesk KAIO&#xa;+41 31 633 44 44&#xa;Mo–Fr 07:00–17:00" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane_1st">
+          <mxGeometry x="700" y="35" width="160" height="60" as="geometry" />
         </mxCell>
 
-        <!-- ==================== 3RD LEVEL LANE ==================== -->
-
-        <!-- Lieferant -->
-        <mxCell id="lieferant" value="Lieferant (suter-burri.ch)&#xa;&#xa;• Bug-Analyse&#xa;• Patch / Hotfix&#xa;• Deployment neuer Version&#xa;• Source Code Update (GitHub)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;" vertex="1" parent="lane_3rd">
-          <mxGeometry x="200" y="30" width="240" height="90" as="geometry" />
+        <!-- ==================== BEST EFFORT BOX ==================== -->
+        <mxCell id="be_box" value="⚠ Best-Effort-Betrieb&#xa;&#xa;• Keine Verfügbarkeitsgarantie (kein SLA)&#xa;• Ausfälle bis ~1 Woche möglich&#xa;• Reaktionszeit auf Tickets: nach Möglichkeit&#xa;• Keine Umsetzungspflicht für Änderungswünsche" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="380" height="105" as="geometry" />
         </mxCell>
 
-        <!-- 3rd solved -->
-        <mxCell id="solved3" value="Incident&#xa;geschlossen&#xa;✓" style="ellipse;whiteSpace=wrap;html=1;fillColor=#82b366;fontColor=#ffffff;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane_3rd">
-          <mxGeometry x="520" y="45" width="100" height="60" as="geometry" />
+        <!-- TICKETSYSTEM BOX -->
+        <mxCell id="ts_box" value="📋 Ticketing-System (in Applikation)&#xa;&#xa;• Erreichbar unter Menü «Support»&#xa;• Für angemeldete Benutzer&#xa;• Felder: Betreff, Beschreibung, Priorität&#xa;• Automatische E-Mail an FaV + Programmierer&#xa;• Kommentarfunktion für Rückfragen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="460" y="600" width="380" height="105" as="geometry" />
         </mxCell>
 
         <!-- ==================== EDGES ==================== -->
 
-        <!-- Start → ITSM -->
-        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;" edge="1" source="start" target="itsm" parent="lane_user">
+        <!-- Start → Ticket -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;" edge="1" source="start" target="ticket" parent="lane_user">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- ITSM → Analyse 1st (cross-lane) -->
-        <mxCell id="e2" value="Ticket erstellt" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;fontSize=9;" edge="1" source="itsm" target="analyse1" parent="1">
+        <!-- Ticket → Notify -->
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;" edge="1" source="ticket" target="notify" parent="lane_user">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Direct FaV (dashed) -->
-        <mxCell id="e2b" value="optional" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;fontSize=9;strokeDasharray=6;" edge="1" source="direct_fav" target="analyse2" parent="1">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e2c" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;fontSize=9;" edge="1" source="itsm" target="direct_fav" parent="lane_user">
+        <!-- Notify → dec_ict -->
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6c8ebf;" edge="1" source="notify" target="dec_ict" parent="lane_user">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Analyse 1st → Entscheidung -->
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;" edge="1" source="analyse1" target="dec1" parent="lane_1st">
+        <!-- Notify → Triage (cross-lane) -->
+        <mxCell id="e4" value="App-Thema" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontSize=9;" edge="1" source="notify" target="triage" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 1st → Solved (Ja) -->
-        <mxCell id="e4" value="Ja" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontColor=#82b366;fontSize=10;fontStyle=1;" edge="1" source="dec1" target="solved1" parent="lane_1st">
+        <!-- dec_ict → KAIO -->
+        <mxCell id="e5" value="Ja (ICT)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;fontSize=9;" edge="1" source="dec_ict" target="kaio" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 1st → 2nd Level (Nein) -->
-        <mxCell id="e5" value="Nein → Eskalation" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;fontColor=#b85450;fontSize=9;fontStyle=1;" edge="1" source="dec1" target="analyse2" parent="1">
+        <!-- Triage → dec_type -->
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;" edge="1" source="triage" target="dec_type" parent="lane_fav">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Analyse 2nd → Entscheidung -->
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;" edge="1" source="analyse2" target="dec2" parent="lane_2nd">
+        <!-- dec_type → Bug -->
+        <mxCell id="e7" value="Bug / Störung" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontSize=9;" edge="1" source="dec_type" target="bugfix" parent="lane_fav">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 2nd → Solved (Ja) -->
-        <mxCell id="e7" value="Ja" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontColor=#82b366;fontSize=10;fontStyle=1;" edge="1" source="dec2" target="solved2" parent="lane_2nd">
+        <!-- dec_type → RFC -->
+        <mxCell id="e8" value="Änderungs-&#xa;wunsch" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;fontSize=9;" edge="1" source="dec_type" target="rfc" parent="lane_fav">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 2nd → RFC? -->
-        <mxCell id="e7b" value="RFC" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;fontColor=#d6b656;fontSize=9;strokeDasharray=6;" edge="1" source="dec2" target="rfc_box" parent="lane_2nd">
+        <!-- Bug → Closed -->
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;" edge="1" source="bugfix" target="closed" parent="lane_fav">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- Entscheidung 2nd → 3rd Level (Nein) -->
-        <mxCell id="e8" value="Nein → Eskalation" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;fontColor=#b85450;fontSize=9;fontStyle=1;" edge="1" source="dec2" target="lieferant" parent="1">
+        <!-- RFC → Closed -->
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d6b656;" edge="1" source="rfc" target="closed" parent="lane_fav">
           <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <!-- Lieferant → Solved -->
-        <mxCell id="e9" value="Behoben" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#82b366;fontColor=#82b366;fontSize=10;fontStyle=1;" edge="1" source="lieferant" target="solved3" parent="lane_3rd">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <!-- ==================== LEGEND / ANNOTATIONS ==================== -->
-
-        <!-- Annotation: Betriebszeiten -->
-        <mxCell id="annot1" value="⏰ Betriebszeiten:&#xa;1st Level: Mo–Fr 07:00–17:00&#xa;2nd / 3rd Level: nach Vereinbarung" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="1">
-          <mxGeometry x="780" y="230" width="250" height="70" as="geometry" />
-        </mxCell>
-
-        <!-- Annotation: Channels -->
-        <mxCell id="annot2" value="📋 Kanäle:&#xa;• ITSM Serviceportal (ServiceNow)&#xa;• Telefon: +41 31 633 44 44&#xa;• Kontakt-Formular in Augur-Hakesch&#xa;  (/support → Ticketsystem)" style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="1">
-          <mxGeometry x="780" y="90" width="250" height="100" as="geometry" />
-        </mxCell>
-
-        <!-- Annotation: RFC -->
-        <mxCell id="annot3" value="🔄 RFC / Weiterentwicklung:&#xa;FaV → SM → Lieferant&#xa;Gemäss Change-Prozess BVD" style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="1">
-          <mxGeometry x="780" y="410" width="250" height="70" as="geometry" />
         </mxCell>
 
       </root>

@@ -227,55 +227,70 @@ Benutzerverwaltung (Anlegen, Mutieren, Sperren) erfolgt über die Keycloak Admin
 
 > **Diagramm:** `docs/diagrams/03_support_prozess.drawio` (in draw.io öffnen)
 
-Der Support ist in drei Ebenen gegliedert. Anfragen, Störungen und Änderungswünsche werden über den KAIO-Servicedesk erfasst und gemäss Standard-ITSM-Prozessen der BVD bearbeitet.
+Anfragen, Störungen und Änderungswünsche werden direkt über das in der Applikation integrierte Ticketing-System erfasst. Dieses informiert automatisch den Fachverantwortlichen und die Programmierer (suter-burri.ch). Fachverantwortlicher und Programmierer entscheiden gemeinsam über das weitere Vorgehen.
+
+## 3.1 Ticketing-System
+
+Augur-Hakesch verfügt über ein eingebautes Kontakt- und Ticketing-System, erreichbar direkt in der Webapplikation unter dem Menüpunkt «Support». Jeder angemeldete Benutzer kann dort ein Ticket erfassen.
+
+**Ablauf:**
+1. Benutzer erfasst Ticket (Betreff, Beschreibung, Priorität) im Support-Formular der Applikation
+2. Das System benachrichtigt automatisch per E-Mail den Fachverantwortlichen und die Programmierer (suter-burri.ch)
+3. Fachverantwortlicher und Programmierer beurteilen das Ticket gemeinsam und entscheiden über das Vorgehen (Bugfix, Weiterentwicklung, Ablehnung oder Zurückstellung)
+4. Der Benutzer wird über den Fortschritt im Ticketing-System informiert
 
 ### 3.1.1 1st-Level-Support Grundversorgung: Servicedesk KAIO
 
-Der Servicedesk KAIO ist die erste Anlaufstelle für Anfragen, Incidents und Probleme im Bereich Grundversorgung (z.B. Notebook, Internetverbindung, Browser, Netzwerkzugang). Anfragen werden im ITSM-System zentral erfasst.
+Der Servicedesk KAIO ist die Anlaufstelle für Probleme der **Grundversorgung** (Notebook, Internetverbindung, Browser, Netzwerkzugang). Für Fragen zur Applikation selbst wird das integrierte Ticketing-System verwendet.
 
-Sofern das Problem oder die Anfrage die Bedienung der Augur-Hakesch-Applikation betrifft (z.B. Berechnung schlägt fehl, Karte lädt nicht, Resultate werden nicht angezeigt), kann optional auch direkt der Fachverantwortliche kontaktiert werden.
+### 3.1.2 2nd-Level-Support: Fachverantwortlicher und Programmierer
 
-### 3.1.2 2nd-Level-Support: Service Manager / Fachverantwortlicher
-
-Können Anfragen nicht im 1st-Level gelöst werden, wird die Anfrage an den Service Manager weitergeleitet. Dieser untersucht das Problem und legt die weiteren Schritte zur Behebung fest. Bei fachlichen oder technischen Problemen nimmt er Kontakt mit dem Fachverantwortlichen oder dem Lieferanten auf.
+Tickets, die über das Ticketing-System eingehen, werden direkt durch den Fachverantwortlichen (BVD) und die Programmierer (suter-burri.ch) bearbeitet. Es gibt keinen dazwischenliegenden Service-Manager-Eskalationsstufe für applikationsbezogene Anfragen.
 
 ### 3.1.3 3rd-Level Support Grundversorgung und Leitsystem: Lieferant
 
-Können Anfragen nicht im 2nd-Level gelöst werden, wird der Lieferant (suter-burri.ch) durch den Service Manager oder den Fachverantwortlichen zur Lösungsbehebung aufgeboten.
+Für komplexe technische Probleme, die über das Ticketing-System gemeldet werden, entscheiden Fachverantwortlicher und Programmierer gemeinsam über die Umsetzung und Priorisierung.
 
 ## 3.2 Betriebszeiten und Verfügbarkeit
 
-Die Applikation ist als Jahresdienst ausgelegt und grundsätzlich ganzjährig verfügbar. Geplante Wartungsfenster werden den Benutzern vorgängig kommuniziert.
+Die Applikation wird nach dem Prinzip **Best Effort** betrieben. Es besteht keine Verfügbarkeitsgarantie (kein SLA, keine 99%-Verfügbarkeit). Ausfälle von bis zu einer Woche sind im Rahmen des normalen Betriebs möglich und werden toleriert.
 
-Ein externer Monitoring-Dienst (`src/monitor`) überprüft alle 5 Minuten die Verfügbarkeit der API sowie die Systemressourcen (CPU, RAM, Disk). Bei Überschreitung kritischer Schwellwerte (Standard: >90%) werden automatisch E-Mail-Alarme versendet. Zwischen zwei Warnmeldungen desselben Typs gilt eine Sperrfrist von 12 Stunden.
+Geplante Wartungsarbeiten werden über das News-System der Applikation kommuniziert. Ein automatischer Monitor-Dienst überprüft alle 5 Minuten die Systemressourcen (CPU, RAM, Disk) und verschickt E-Mail-Alarme bei kritischen Schwellwerten (Standard: >90%).
+
+| **Aspekt** | **Ausprägung** |
+|------------|----------------|
+| Betriebsmodell | Best Effort |
+| Verfügbarkeitsgarantie | Keine (kein SLA) |
+| Tolerierter Ausfall | Bis ca. 1 Woche |
+| Reaktionszeit auf Tickets | Nach Möglichkeit, keine Frist garantiert |
+| Betriebszeiten Programmierer | Werktags, nach Vereinbarung |
 
 ## 3.3 Fragen, Incidents & Problems
 
-Der Service Desk des KAIO ist der First Level Support, falls eine Störung von einem Anwender festgestellt wird. Incidents werden im ITSM zentral geführt.
+Störungen werden vom Benutzer über das integrierte Ticketing-System gemeldet. Fachverantwortlicher und Programmierer priorisieren und beheben Probleme nach Möglichkeit.
 
-Typische Störungsbilder in Augur-Hakesch:
+Typische Störungsbilder:
 
 | **Symptom** | **Mögliche Ursache** | **Massnahme** |
 |-------------|----------------------|---------------|
-| Login schlägt fehl | Keycloak nicht erreichbar oder Benutzer gesperrt | Keycloak-Status prüfen; Benutzer in Keycloak-Admin prüfen |
-| Berechnung startet nicht / bleibt hängen | Celery Worker ausgefallen oder Redis nicht erreichbar | Container-Status prüfen (`docker ps`); Worker neu starten |
-| Kartenanzeige leer / Geodaten fehlen | GIS-Daten nicht initialisiert | `task init` ausführen; Datenpfad `/usr/src/app/data` prüfen |
-| Daten nicht gespeichert | PostgreSQL nicht erreichbar | Datenbankverbindung und `DATABASE_URL` prüfen |
-| Applikation nicht erreichbar | Container ausgefallen | `docker compose up -d` ausführen; Logs prüfen |
+| Login schlägt fehl | Keycloak nicht erreichbar oder Benutzer gesperrt | Ticket erfassen; Administrator prüft Keycloak |
+| Berechnung startet nicht / bleibt hängen | Celery Worker ausgefallen oder Redis nicht erreichbar | Ticket erfassen; Programmierer prüft Container-Status |
+| Kartenanzeige leer / Geodaten fehlen | GIS-Daten nicht initialisiert | Ticket erfassen |
+| Applikation nicht erreichbar | Container ausgefallen | Ticket erfassen; Programmierer startet Dienste neu |
 
 ## 3.4 Standard Requests (Service Anfragen)
 
 ### 3.4.1 Passwort Reset
 
-Passwortverwaltung erfolgt über Keycloak. Benutzer können ihr Passwort über die Keycloak-Anmeldeseite selbst zurücksetzen (sofern die Self-Service-Funktion aktiviert ist) oder den Service Manager / Administrator kontaktieren. Der Administrator setzt das Passwort über die Keycloak Admin Console zurück.
+Passwortverwaltung erfolgt über Keycloak. Benutzer können ihr Passwort über die Keycloak-Anmeldeseite selbst zurücksetzen (sofern Self-Service aktiviert) oder ein Ticket erfassen. Der Administrator setzt das Passwort über die Keycloak Admin Console zurück.
 
 ### 3.4.2 Usermutation, Eintritt, Austritt
 
-Benutzermutationen (Anlegen, Deaktivieren, Rollenzuweisung) erfolgen durch den Administrator direkt in der Keycloak Admin Console. Bei Eintritt und Austritt von Mitarbeitenden ist der Service Manager zu informieren, damit die Benutzerkonten zeitgerecht angelegt bzw. deaktiviert werden.
+Benutzermutationen erfolgen durch den Administrator direkt in der Keycloak Admin Console. Bei Eintritt und Austritt von Mitarbeitenden ist der Fachverantwortliche zu informieren.
 
 ## 3.5 Request for Change (RFC) / Änderungswünsche / Weiterentwicklung
 
-Das Vorgehen entspricht dem Standard Change-Prozess in der BVD. Bei jedem Change oder jeder Weiterentwicklung muss der Fachverantwortliche den Service Manager kontaktieren. Änderungswünsche werden über den Lieferanten (suter-burri.ch) umgesetzt. Der Source Code wird im GitHub-Repository des Projekts versioniert und verwaltet.
+Änderungswünsche werden über das integrierte Ticketing-System erfasst. Fachverantwortlicher und Programmierer (suter-burri.ch) entscheiden gemeinsam, ob und wann ein Wunsch umgesetzt wird. Es besteht kein Anspruch auf Umsetzung. Der Source Code wird im GitHub-Repository versioniert.
 
 ---
 
